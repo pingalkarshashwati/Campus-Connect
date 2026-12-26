@@ -1,195 +1,163 @@
 # CampusConnect
 
-A full-stack university clubs, events, announcements, notifications, and analytics platform built with **React**, **TypeScript**, **Tailwind CSS**, **Recharts**, **Node.js**, **Express**, and **PostgreSQL**.
+**One platform. Everything happening on campus.**
+
+CampusConnect is a full-stack university management platform designed to bring students, clubs, and campus administrators together.
+
+From discovering university clubs and joining communities to organizing events, managing memberships, and tracking campus activities, CampusConnect brings everything into one place.
+
+The idea behind this project was to build more than a basic CRUD application. I wanted to create a platform with multiple user roles, real database-driven analytics, automated notifications, and proper backend authorization.
+## Screenshots
+
+Here are a few screenshots showcasing the different sections of CampusConnect.
+
+### Landing Page
+<img width="1917" height="1197" alt="Screenshot 2026-12-26 152206" src="https://github.com/user-attachments/assets/3e829f15-014d-4c86-b021-f2f7529b4b40" />
+<img width="1891" height="1198" alt="Screenshot 2026-12-26 152216" src="https://github.com/user-attachments/assets/95cca93b-52e0-4034-8b20-b3f09d7582b5" />
+<img width="1917" height="1198" alt="Screenshot 2026-12-26 152234" src="https://github.com/user-attachments/assets/e3dd4dc7-6d75-4dc0-8451-fa4e391a737d" />
+<img width="1917" height="1198" alt="Screenshot 2026-12-26 152243" src="https://github.com/user-attachments/assets/2b7d246f-8984-4b00-b65f-f2438831f4d1" />
+
+
+### Student Dashboard
+<img width="1917" height="1198" alt="Screenshot 2026-12-26 152258" src="https://github.com/user-attachments/assets/b606d1c5-f7cd-4485-b1ae-4e895c31c260" />
+<img width="1917" height="1198" alt="Screenshot 2026-12-26 152309" src="https://github.com/user-attachments/assets/925bc208-895b-49ae-884c-4373e8fdf49d" />
+
+
+
+### Club Management
+<img width="1917" height="1198" alt="Screenshot 2026-12-26 152329" src="https://github.com/user-attachments/assets/2b8341b3-3adb-4f07-a2bf-f6c7bef0519a" />
+<img width="1917" height="1198" alt="Screenshot 2026-12-26 152334" src="https://github.com/user-attachments/assets/84d194e3-0e4a-4f7d-b413-34b4da5c71cc" />
+
+
+### Super Admin Dashboard
+
+<img width="1917" height="1198" alt="Screenshot 2026-12-26 152345" src="https://github.com/user-attachments/assets/63463c7d-2863-4a70-b246-255b4df8956b" />
+<img width="1917" height="1198" alt="Screenshot 2026-12-26 152353" src="https://github.com/user-attachments/assets/f0bc2dce-7b6a-4327-88a0-ef3bc1e135d3" />
 
 ## Key Features
 
-- **Authentication & RBAC**: JWT authentication with `bcryptjs` password hashing and strict backend authorization for three roles:
-  - **Student** — explore clubs & events, join/request club memberships, RSVP with digital ticket codes, track personal participation analytics, manage notifications & profile.
-  - **Club Administrator** — manage assigned clubs, approve/reject/promote/remove members, create/edit/delete events, check in attendees, export attendee rosters as CSV, post club announcements.
-  - **Super Administrator** — platform-wide analytics, audit/activity log, user management (create, change roles, suspend/activate), club governance (approve pending clubs, assign admins, archive/delete), campus-wide announcements.
-- **PostgreSQL Schema & Migrations**: Normalized relational schema with foreign keys, `CHECK` constraints, unique constraints, indexes, and transactional event capacity enforcement (`FOR UPDATE`).
-- **Automated Notifications**: Joining clubs, membership approvals, event RSVPs, cancellations, new events, and announcements automatically generate persistent in-app notifications.
-- **Real Database Analytics**: Every KPI card and Recharts visualization queries live SQL aggregations from PostgreSQL (zero hardcoded dashboard statistics).
-- **Validation & Security**: Zod request validation, parameterized SQL queries, `helmet` security headers, CORS protection, and auth endpoint rate limiting.
+### Student Dashboard
+- Explore university clubs and discover upcoming events.
+- Request club memberships and track application status.
+- Register for events and receive digital ticket codes.
+- Manage event registrations and personal participation.
+- Receive announcements and real-time in-app notification updates.
+- View personal activity analytics and manage profiles.
+
+### Club Administration
+- Manage assigned clubs and membership requests.
+- Approve, reject, promote, or remove members.
+- Create, edit, and delete club events.
+- Track registrations and check in event attendees.
+- Export attendee rosters as CSV files.
+- Publish announcements for club members.
+
+### Super Administration
+- Access platform-wide analytics and activity logs.
+- Manage users, roles, and account status.
+- Review and approve new clubs.
+- Assign administrators to clubs.
+- Archive or delete clubs.
+- Publish campus-wide announcements.
+
+## Technical Highlights
+
+**Role-Based Access Control**
+
+Implemented JWT authentication with bcryptjs password hashing and three distinct user roles. Authorization is enforced on the backend rather than relying solely on frontend route protection.
+
+**Transactional Event Registration**
+
+Used PostgreSQL transactions and `FOR UPDATE` row locking to handle event capacity and prevent overbooking during simultaneous registrations.
+
+**Automated Notification System**
+
+Built a notification service that generates persistent in-app notifications for membership activities, event registrations, cancellations, and announcements.
+
+**Database-Driven Analytics**
+
+Integrated Recharts with live SQL aggregations from PostgreSQL. Dashboard KPIs and visualizations reflect actual database records rather than hardcoded statistics.
+
+**Relational Database Design**
+
+Designed a normalized PostgreSQL schema using foreign keys, unique constraints, CHECK constraints, and indexes.
+
+**Backend Security**
+
+Implemented Zod request validation, parameterized SQL queries, Helmet security headers, CORS protection, and authentication rate limiting.
 
 ## Tech Stack
 
 | Layer | Technologies |
-| --- | --- |
-| Frontend | React 18, TypeScript, Vite, Tailwind CSS, React Router v7, Recharts, Lucide Icons |
-| Backend | Node.js, Express, TypeScript, Zod, JWT, bcryptjs, Helmet, CORS, Express Rate Limit |
-| Database | PostgreSQL (`pg` driver) with optional embedded PostgreSQL (`@electric-sql/pglite` WASM) |
+|---|---|
+| Frontend | React 18, TypeScript, Vite, Tailwind CSS |
+| Routing | React Router v7 |
+| Data Visualization | Recharts |
+| Backend | Node.js, Express, TypeScript |
+| Authentication | JWT, bcryptjs |
+| Validation | Zod |
+| Security | Helmet, CORS, Express Rate Limit |
+| Database | PostgreSQL, pg |
+| Embedded Database | PGlite (WebAssembly) |
 | Testing | Vitest, Supertest |
 
-## Project Structure
+## Project Architecture
+
+CampusConnect follows a client-server architecture with a clear separation of frontend, backend, and database responsibilities.
 
 ```text
 CampusConnect/
-├── docker-compose.yml          # Local PostgreSQL 16 container
-├── package.json                # Root workspace scripts
-├── .env.example                # Environment template
-├── README.md
+│
+├── client/
+│   └── src/
+│       ├── components/
+│       ├── context/
+│       ├── lib/
+│       ├── pages/
+│       └── types/
+│
 ├── server/
-│   ├── package.json
-│   ├── tsconfig.json
-│   ├── vitest.config.ts
 │   ├── src/
-│   │   ├── app.ts              # Express app factory (security, routes, error handlers)
-│   │   ├── config.ts           # Typed environment config
-│   │   ├── index.ts            # Server bootstrap & graceful shutdown
+│   │   ├── config.ts
 │   │   ├── db/
-│   │   │   ├── index.ts        # PostgreSQL pool + optional PGlite adapter
-│   │   │   ├── migrate.ts      # Migration runner
-│   │   │   ├── seed.ts         # Idempotent realistic campus demo seed
-│   │   │   └── migrations/
-│   │   │       └── 001_init.sql
+│   │   │   ├── migrations/
+│   │   │   ├── migrate.ts
+│   │   │   └── seed.ts
 │   │   ├── middleware/
-│   │   │   ├── auth.ts         # JWT auth, role guards, club ownership checks
-│   │   │   ├── validate.ts     # Zod request validation
-│   │   │   └── errorHandler.ts # Consistent JSON & Postgres error handling
 │   │   ├── routes/
-│   │   │   ├── auth.ts         # Register, login, profile, password change
-│   │   │   ├── clubs.ts        # Clubs CRUD, join/leave, membership management
-│   │   │   ├── events.ts       # Events CRUD, RSVP transactions, check-in, CSV export
-│   │   │   ├── announcements.ts# Campus & club announcements + fan-out notifications
-│   │   │   ├── notifications.ts# Notification center & unread counters
-│   │   │   ├── analytics.ts    # Live SQL role-based dashboard aggregations
-│   │   │   └── users.ts        # Super admin user management
 │   │   ├── services/
-│   │   │   └── notifications.ts# Notification & activity log helpers
 │   │   └── utils/
-│   │       ├── errors.ts
-│   │       └── helpers.ts
+│   │
 │   └── tests/
-│       └── api.test.ts         # Automated end-to-end REST API & RBAC test suite
-└── client/
-    ├── package.json
-    ├── vite.config.ts          # Dev server + /api proxy to port 5000
-    ├── tailwind.config.js
-    ├── index.html
-    └── src/
-        ├── App.tsx             # Routes & role-protected layouts
-        ├── main.tsx
-        ├── index.css           # Design tokens & utility classes
-        ├── types/index.ts
-        ├── lib/
-        │   ├── api.ts          # Fetch client + CSV downloader
-        │   └── format.ts       # Date, initials & role helpers
-        ├── context/
-        │   ├── AuthContext.tsx
-        │   └── ToastContext.tsx
-        ├── components/
-        │   ├── Layout.tsx      # Responsive sidebar & top bar shell
-        │   ├── ui.tsx          # Modal, StatCard, Badge, Avatar, Empty/Error states
-        │   ├── ClubFormModal.tsx
-        │   ├── EventFormModal.tsx
-        │   └── AnnouncementFormModal.tsx
-        └── pages/
-            ├── LandingPage.tsx
-            ├── LoginPage.tsx
-            ├── RegisterPage.tsx
-            ├── DashboardPage.tsx       # Student, Club Admin & Super Admin dashboards
-            ├── ClubsPage.tsx
-            ├── ClubDetailPage.tsx
-            ├── EventsPage.tsx
-            ├── EventDetailPage.tsx
-            ├── MyRegistrationsPage.tsx
-            ├── AnnouncementsPage.tsx
-            ├── NotificationsPage.tsx
-            ├── AnalyticsPage.tsx
-            ├── AdminUsersPage.tsx
-            ├── AdminClubsPage.tsx
-            └── ProfilePage.tsx
+│
+├── docker-compose.yml
+├── package.json
+└── README.md
 ```
 
-## Quick Start
+### Architectural Overview
 
-### 1. Install dependencies
+- **Client:** Handles the user interface, navigation, authentication state, and role-specific dashboards.
+- **Server:** Manages REST APIs, business logic, authentication, authorization, and notifications.
+- **Database:** Stores users, clubs, memberships, events, registrations, announcements, notifications, and activity logs.
 
-```bash
-npm install
-```
+## What Makes This Project Interesting?
 
-### 2. Configure environment variables
+Some of the more challenging aspects of this project were bringing multiple features together into one consistent system.
 
-Copy `.env.example` to `.env`:
+- Managing three user roles with different permissions.
+- Handling concurrent event registrations and capacity restrictions.
+- Keeping notifications synchronized with user activities.
+- Generating analytics directly from relational database records.
+- Maintaining secure backend authorization across different resources.
 
-```bash
-cp .env.example .env
-```
+Rather than treating these as separate features, CampusConnect brings them together into a single application.
 
-#### Option A — Standard PostgreSQL (Recommended for production)
+## Future Scope
 
-Start PostgreSQL 16 using Docker Compose (or point `DATABASE_URL` to your existing PostgreSQL server):
-
-```bash
-docker compose up -d
-```
-
-Ensure `.env` has:
-
-```env
-DB_DRIVER=postgres
-DATABASE_URL=postgresql://campusconnect:campusconnect_dev_password@localhost:5432/campusconnect
-```
-
-Run migrations and seed demo data:
-
-```bash
-npm run db:setup
-```
-
-#### Option B — Zero-Install Local Embedded PostgreSQL
-
-If PostgreSQL is not installed locally, set:
-
-```env
-DB_DRIVER=pglite
-PGLITE_DATA_DIR=./data/pglite
-```
-
-PGlite runs real PostgreSQL compiled to WebAssembly, persists data in `./data/pglite`, and automatically executes migrations and demo seeding on startup in development.
-
-### 3. Run the application
-
-```bash
-npm run dev
-```
-
-- **Frontend**: http://localhost:5173
-- **Backend API**: http://localhost:5000/api
-- **Health Check**: http://localhost:5000/api/health
-
-### 4. Production Build
-
-```bash
-npm run build
-npm start
-```
-
-### 5. Run Automated Tests
-
-```bash
-npm test
-```
-
-## Demo Credentials
-
-All seeded demo accounts use password: **`Campus@123`**
-
-| Role | Name | Email |
-| --- | --- | --- |
-| Super Admin | Dr. Elena Vance | `admin@campusconnect.edu` |
-| Club Admin (Tech & Robotics) | Marcus Chen | `clubadmin@campusconnect.edu` |
-| Club Admin (Arts & Music) | Clara Morales | `arts.admin@campusconnect.edu` |
-| Club Admin (Sports & Green) | Jordan Brooks | `sports.admin@campusconnect.edu` |
-| Student | Maya Patel | `student@campusconnect.edu` |
-| Student | Liam O'Connor | `liam.oconnor@campusconnect.edu` |
-| Student | Priya Nair | `priya.nair@campusconnect.edu` |
-
-## Security Notes
-
-- Always replace `JWT_SECRET` in `.env` with a strong random secret (24+ characters) in production.
-- Public registration (`POST /api/auth/register`) always assigns the `student` role regardless of request payload.
-- Club administrative endpoints verify resource ownership (`clubs.admin_id` or approved `officer` membership) unless the caller is a `super_admin`.
+Some areas that could be explored further include:
+- Email and push notifications.
+- QR-based event check-ins.
+- Calendar integration.
+- More advanced participation analytics.
+- Mobile application support.
